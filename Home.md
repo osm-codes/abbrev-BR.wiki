@@ -48,7 +48,8 @@ CREATE VIEW vw_jurabbrev2 AS
         abbrev_new,
         name,
         abbrevx AS abbrev,
-        str_abbrev_minscore(abbrevx,name,lexlabel,tinha_score) as score
+        str_abbrev_minscore(abbrevx,name,lexlabel,tinha_score) as score,
+        regra
  FROM (
     SELECT a.*,
         iif(a.abbrev=j.abbrev,'',j.abbrev) as abbrev_new,
@@ -72,4 +73,28 @@ FROM vw_jurabbrev WHERE abbrevx>'' GROUP BY 1,2 HAVING COUNT(*)>1 ORDER BY 1,2
 -- SELECT abbrevx, name, str_abbrev_minscore(abbrevx,name,lexlabel) as score FROM vw_jurabbrev;
 -- SELECT parent_abbrev, abbrev, name, str_abbrev_minscore(abbrev,name,lexlabel) as score FROM jurabbrev_aux order by 4 desc, 1,2;
 -- copy (select * from vw_jurabbrev2) to '/tmp/jurabbrev2.csv' CSV header;
+
+-- Letras geral:
+select p, count(*) FROM (
+  select  regexp_split_to_table(translate(lexlabel,'.',''),'') p
+  from jurabbrev_aux
+) t group by 1 having count(*) > 1 order by 2 desc, 1
+;
+-- Letras por estado:
+select parent_abbrev, p, count(*) FROM (
+  select parent_abbrev, regexp_split_to_table(translate(lexlabel,'.',''),'') p
+  from jurabbrev_aux
+) t group by 1,2 having count(*) > 1 order by 1,3 desc, 2
+;
+-- Palavras geral:
+select p, count(*) FROM (
+  select  regexp_split_to_table(lexlabel,'\.') palavra
+  from jurabbrev_aux
+) t group by 1 having count(*) > 1 order by 2 desc, 1;
+-- Palavras por estado e restringindo a limite:
+select parent_abbrev, p, count(*) FROM (
+  select parent_abbrev, regexp_split_to_table(lexlabel,'\.') palavra
+  from jurabbrev_aux
+) t group by 1,2 having count(*) > 1 order by 1,3 desc, 2
+;
 ```
