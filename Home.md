@@ -33,7 +33,10 @@ FROM jurabbrev j INNER JOIN  jurabbrev_aux a
 DROP VIEW IF EXISTS vw_jurabbrev
 ;
 CREATE VIEW vw_jurabbrev AS 
- SELECT a.*, iif(a.abbrev=j.abbrev,'',j.abbrev) as abbrev_new, j.tinha_score, j.regra, iif(j.abbrev>'',j.abbrev,a.abbrev) as abbrevx
+ SELECT a.*, iif(a.abbrev=j.abbrev,'',j.abbrev) as abbrev_new,
+        j.tinha_score,
+        j.regra,
+        iif(j.abbrev>'',j.abbrev,a.abbrev) as abbrevx
  FROM jurabbrev j INNER JOIN  jurabbrev_aux a ON a.jurisd_local_id=j.ibge_id
 ;
 -- Relatórios de falhas:
