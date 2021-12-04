@@ -39,8 +39,37 @@ CREATE VIEW vw_jurabbrev AS
         iif(j.abbrev>'',j.abbrev,a.abbrev) as abbrevx
  FROM jurabbrev j INNER JOIN  jurabbrev_aux a ON a.jurisd_local_id=j.ibge_id
 ;
+
+DROP VIEW IF EXISTS vw_jurabbrev2
+;
+CREATE VIEW vw_jurabbrev2 AS
+ SELECT jurisd_local_id as ibge_id,
+        parent_abbrev,
+        abbrev_new,
+        name,
+        abbrevx AS abbrev,
+        str_abbrev_minscore(abbrevx,name,lexlabel,tinha_score) as score
+ FROM (
+    SELECT a.*,
+        iif(a.abbrev=j.abbrev,'',j.abbrev) as abbrev_new,
+        j.tinha_score,
+        j.regra,
+        iif(j.abbrev>'',j.abbrev,a.abbrev) as abbrevx
+    FROM jurabbrev j RIGHT JOIN  jurabbrev_aux a ON a.jurisd_local_id=j.ibge_id
+ ) t
+ ORDER BY 1
+;
+--
 -- Relatórios de falhas:
+--
+
+-- Duplicados:
 SELECT parent_abbrev, abbrevx, array_agg(name) as duplicados
 FROM vw_jurabbrev WHERE abbrevx>'' GROUP BY 1,2 HAVING COUNT(*)>1 ORDER BY 1,2
 ;
+
+-- Etc
+-- SELECT abbrevx, name, str_abbrev_minscore(abbrevx,name,lexlabel) as score FROM vw_jurabbrev;
+-- SELECT parent_abbrev, abbrev, name, str_abbrev_minscore(abbrev,name,lexlabel) as score FROM jurabbrev_aux order by 4 desc, 1,2;
+-- copy (select * from vw_jurabbrev2) to '/tmp/jurabbrev2.csv' CSV header;
 ```
