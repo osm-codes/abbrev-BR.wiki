@@ -32,6 +32,6 @@ Conventions for column `abbrev_source`.
 2. DER-SP and other.
 3. Anatel, códigos de 3 letras para todos os ~5500 municípios.  
 4. abreviações de municípios no [RegistroBR](https://registro.br/dominio/categorias/)
-5. https://www.cdhu.sp.gov.br/documents/20143/37009/nomenclatura-municipios.pdf/debef88d-1ab8-931d-ece9-46ff390e90ae
+5. CDHU-SP [cdhu.sp.gov.br/nomenclatura-municipios.pdf](https://www.cdhu.sp.gov.br/documents/20143/37009/nomenclatura-municipios.pdf/debef88d-1ab8-931d-ece9-46ff390e90ae)
 
 
