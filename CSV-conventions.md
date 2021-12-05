@@ -6,12 +6,12 @@ Column | SQL type | Semantic and description
 `country_num`|integer NN PK1 | [ISO&#160;3166-1 numeric](https://en.wikipedia.org/wiki/ISO_3166-1_numeric), three-digit country code defined by the International Organization for Standardization (ISO).
 `subdivision_code`|text NN PK2| [ISO&#160;3166-2:BR](https://en.wikipedia.org/wiki/ISO_3166-2:BR),  the entry for Brazil in ISO 3166-2, part of the ISO 3166 standard, which defines codes for the names of the principal subdivisions of a country.
 `local_num` | integer NN PK3 | Local (sovereign) city (or second level subdivisions) identifier, in this case the [standard IBGE numeric code](https://www.ibge.gov.br/explica/codigos-dos-municipios.php).
-`abbrev`|text | abbreviation of the name associated to `local_num`.
-`name`|text NN| name in the country's official language, name associated to `local_num`.
-`lexlabel`|text NN| `name` with reduced syntax, using rules of the [Lex URN](https://en.wikipedia.org/wiki/Lex_(URN)).
+`abbrev`|text | Abbreviation of the name associated to `local_num`.
+`name`|text NN| Name in the country's official language, name associated to `local_num`.
+`lexlabel`|text NN| `name` with reduced syntax, using local rules of the [Lex URN](https://en.wikipedia.org/wiki/Lex_(URN)).
 `abbrev_source` | integer | ID of the "Abbreviation sources" section below.
-`kx_abbrev_score`|integer|cache for 0-9 human election score, filtered by `str_abbrev_minscore()` function. Good= 7 to 9; Fair= 4 to 6, Poor= 0 to 3.
-`kx_abbrev_rule`| text | cache for detected "abbreviation process rule".
+`kx_abbrev_score`|integer| Cache for 0-9 elected score, filtered by `str_abbrev_minscore()` function. Good= 7 to 9; Regular= 4 to 6, Weak= 0 to 3.
+`kx_abbrev_rule`| text | Cache for detected "abbreviation process rule".
 
 The *SQL type* column describes the PostgreSQL datatype and NN for "Not Null", PK1 for "Primary Key, first key", PK2 for "Primary Key, second key", etc.
 
