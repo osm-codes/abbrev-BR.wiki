@@ -98,3 +98,5 @@ select parent_abbrev, p, count(*) FROM (
 ) t group by 1,2 having count(*) > 1 order by 1,3 desc, 2
 ;
 ```
+
+`frictionless describe judisdiction_abbrev.csv`
