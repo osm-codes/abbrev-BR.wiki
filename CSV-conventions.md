@@ -34,4 +34,8 @@ Conventions for column `abbrev_source`.
 4. abreviações de municípios no [RegistroBR](https://registro.br/dominio/categorias/)
 5. CDHU-SP [cdhu.sp.gov.br/nomenclatura-municipios.pdf](https://www.cdhu.sp.gov.br/documents/20143/37009/nomenclatura-municipios.pdf/debef88d-1ab8-931d-ece9-46ff390e90ae)
 
+## Algoritmos e regras conhecidos 
 
+1. Boa [sugestão de algoritmo em discussão de 2018](https://pt.stackoverflow.com/q/309628/4186)
+2. ISO 3166-3, procurar nas normas e recomendações periféricas
+3. IATA
